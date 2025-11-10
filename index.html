@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Graph Playground</title>
+    
+    <script type="text/javascript" src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="welcome-modal-overlay">
+        <div id="welcome-modal-content">
+            <h2>Welcome to the Graph Playground!</h2>
+            <p>This project is an interactive tool to explore Graph Theory.</p>
+            
+            <h3>What is a Graph?</h3>
+            <p>A graph is a fundamental data structure in computer science. It consists of:</p>
+            <ul>
+                <li><strong>Vertices (or Nodes):</strong> The points or circles.</li>
+                <li><strong>Edges:</strong> The lines connecting the vertices.</li>
+            </ul>
+            <p>Graphs are used to model networks, like social networks (friends), road maps (cities and highways), or the internet.</p>
+            
+            <h3>What Can You Do Here?</h3>
+            <ul>
+                <li>Add/remove vertices and edges.</li>
+                <li>Toggle between <strong>Directed</strong> (one-way) and <strong>Undirected</strong> (two-way) graphs.</li>
+                <li>See the graph's data in real-time as an <strong>Adjacency List</strong> and <strong>Adjacency Matrix</strong>.</li>
+                <li>Drag the nodes around in the visual playground!</li>
+            </ul>
+            <hr>
+            <p class="project-by"><strong>Project by:</strong> Pratham Sharma</p>
+            <p class="project-by"><strong>Roll No:</strong> 2024UCD2115</p>
+            <button id="start-btn">Start Exploring!</button>
+        </div>
+    </div>
+    <h1>Graph Playground</h1>
+    
+    <div class="main-container">
+        
+        <div class="controls-container">
+            <h3>Controls</h3>
+            
+            <div class="control-group">
+                <label for="vertex-input">Vertex Name:</label>
+                <input type="text" id="vertex-input" placeholder="e.g., A">
+                <button id="add-vertex-btn">Add Vertex</button>
+            </div>
+            
+            <div class="control-group">
+                <label for="edge-from">Edge From:</label>
+                <input type="text" id="edge-from" placeholder="e.g., A">
+                <label for="edge-to">To:</label>
+                <input type="text" id="edge-to" placeholder="e.g., B">
+                <button id="add-edge-btn">Add Edge</button>
+            </div>
+
+            <div class="control-group checkbox-group">
+                <input type="checkbox" id="directed-toggle">
+                <label for="directed-toggle">Directed Graph</label>
+            </div>
+
+            <hr>
+
+            <div class="control-group">
+                <button id="toggle-view-btn">Switch to Adjacency Matrix</button>
+            </div>
+
+            <div class="control-group">
+                <button id="theme-toggle-btn">Toggle Dark Mode</button>
+            </div>
+
+            <div class="control-group">
+                <button id="reset-btn">Reset Graph</button>
+            </div>
+        </div>
+        
+        <div class="playground-container">
+            <h3>Visual Playground (Drag Nodes!)</h3>
+            <div id="graph-playground"></div>
+        </div>
+
+        <div class="display-container">
+            <div id="list-view">
+                <h3>Adjacency List</h3>
+                <div id="adj-list-content" class="output"></div>
+            </div>
+            
+            <div id="matrix-view" class="hidden">
+                <h3>Adjacency Matrix</h3>
+                <div id="adj-matrix-content" class="output"></div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
